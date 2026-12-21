@@ -1,5 +1,8 @@
 using Backend.Data;
+using Backend.Modules.Attendances;
 using Backend.Modules.Auth;
+using Backend.Modules.Departments;
+using Backend.Modules.Employees;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,6 +18,9 @@ builder.Services.AddCors(options => {
 });
 builder.Services.AddControllers();
 builder.Services.AddAuthModule(builder.Configuration);
+builder.Services.AddDepartmentsModule();
+builder.Services.AddEmployeesModule();
+builder.Services.AddAttendancesModule();
 
 builder.Services.AddDbContext<AppDbContext>((option) => {
     option.UseNpgsql(builder.Configuration.GetConnectionString("postgresConnection"));
